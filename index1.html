@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Zoraida ❤️</title>
+
+<style>
+body { margin:0; overflow:hidden; font-family:Arial; }
+
+/* BOTÓN MÚSICA */
+#btnMusic {
+position:fixed;
+top:10px;
+right:10px;
+z-index:1000;
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#e91e63;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* JUEGO */
+#game {
+  width:100%;
+  height:100vh;
+  background:url('img2.png') no-repeat center;
+  background-size:cover;
+  position:relative;
+}
+
+#world { position:absolute; width:4000px; height:100%; }
+
+#ground {
+  position:absolute;
+  bottom:0;
+  width:4000px;
+  height:50px;
+  background:#654321;
+}
+
+#player {
+  width:60px;
+  height:60px;
+  position:absolute;
+  bottom:50px;
+  left:100px;
+}
+#player img { width:100%; }
+
+.obstacle {
+  position:absolute;
+  width:60px;
+  height:60px;
+  background:brown;
+  bottom:50px;
+}
+
+.enemy {
+  position:absolute;
+  width:60px;
+  height:60px;
+  bottom:50px;
+}
+.enemy img { width:100%; }
+
+#goal {
+  position:absolute;
+  width:40px;
+  height:80px;
+  background:green;
+  bottom:50px;
+  left:3600px;
+}
+
+/* FINAL */
+#finalCarta {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  z-index:999;
+}
+
+/* SOBRE */
+.sobre-wrapper {
+  position:absolute;
+  left:10%;
+  top:50%;
+  transform:translateY(-50%);
+  width:300px;
+  height:200px;
+  cursor:pointer;
+}
+
+.sobre-trasero {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#f48aa3;
+  border-radius:10px;
+}
+
+.sobre-frente {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#e96d89;
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0% 100%);
+}
+
+.solapa {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#d45273;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin:top;
+  transition:0.6s;
+}
+
+.estampilla {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:60px;
+  height:60px;
+  background:url('img4.jpg') center/cover;
+  border-radius:8px;
+}
+
+.carta-grande {
+  position:absolute;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%);
+  width:40%;
+  max-width:500px;
+  height:70%;
+  background:url('img5.jpg') center/cover;
+  padding:30px;
+  border-radius:15px;
+  display:none;
+  color:#333;
+  overflow:auto;
+}
+
+.carta-grande h2 { color:#e91e63; }
+.carta-grande p { line-height:1.6; font-size:16px; }
+
+.abierto .solapa { transform:rotateX(180deg); }
+.abierto + .carta-grande { display:block; }
+
+/* ROSAS */
+@keyframes caer {
+  to { transform:translateY(100vh) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 BOTÓN MÚSICA -->
+<button id="btnMusic">▶ Música</button>
+
+<!-- 🎵 AUDIO -->
+<audio id="musica" loop>
+  <source src="niño-amor.mp3" type="audio/mpeg">
+</audio>
+
+<div id="game">
+<div id="world">
+
+<div id="ground"></div>
+
+<div id="player">
+  <img src="img.png1.jpg">
+</div>
+
+<div class="obstacle" style="left:600px;"></div>
+<div class="obstacle" style="left:1500px;"></div>
+<div class="obstacle" style="left:2400px;"></div>
+
+<div class="enemy" style="left:900px;"><img src="img3.png"></div>
+<div class="enemy" style="left:2000px;"><img src="img3.png"></div>
+
+<div id="goal"></div>
+
+</div>
+</div>
+
+<!-- FINAL -->
+<div id="finalCarta">
+
+  <div class="sobre-wrapper" onclick="abrir(this)">
+    <div class="sobre-trasero"></div>
+    <div class="sobre-frente"></div>
+    <div class="solapa"></div>
+    <div class="estampilla"></div>
+  </div>
+
+  <div class="carta-grande" id="cartaGrande">
+    <h2>Para ti ❤️</h2>
+  <p>
+Llegaste hasta el final… 💫<br><br>
+
+Así como en este juego, quiero seguir avanzando contigo,
+superando cada obstáculo juntos ❤️<br><br>
+
+Aunque la distancia a veces nos separe, nunca ha sido un límite para lo que siento por ti. Porque incluso estando lejos, estás presente en cada pensamiento, en cada momento y en cada sonrisa mía 💗<br><br>
+
+Me haces muy feliz, y cada momento contigo, incluso a la distancia, vale muchísimo. Las llamadas, los mensajes, los pequeños detalles… todo contigo se vuelve especial ✨<br><br>
+
+A veces no puedo estar ahí físicamente, pero mi cariño, mi apoyo y todo lo que siento por ti siempre están contigo 💘<br><br>
+
+Quiero seguir construyendo momentos contigo, seguir conociéndote, seguir riendo y creciendo juntos, sin importar los kilómetros ❤️<br><br>
+
+Gracias por estar en mi vida, por elegirme, por hacerme sentir tanto… y por demostrarme que el amor de verdad sí puede con todo 💞<br><br>
+
+Te amo mucho 💗
+    </p>
+  </div>
+
+</div>
+
+<script>
+
+let player = document.getElementById("player");
+let world = document.getElementById("world");
+let goal = document.getElementById("goal");
+let cartaGrande = document.getElementById("cartaGrande");
+
+let musica = document.getElementById("musica");
+let btnMusic = document.getElementById("btnMusic");
+
+let x=100,y=0,velocityY=0;
+let gravity=0.7;
+let jumping=false;
+let gameOver=false;
+let keys={};
+
+let musicaActiva=false;
+
+/* 🎵 CONTROL MÚSICA */
+btnMusic.addEventListener("click", () => {
+  if (!musicaActiva) {
+    musica.play();
+    btnMusic.innerText = "⏸ Música";
+    musicaActiva = true;
+  } else {
+    musica.pause();
+    btnMusic.innerText = "▶ Música";
+    musicaActiva = false;
+  }
+});
+
+/* 💖 AUTOPLAY CON TECLAS */
+document.addEventListener("keydown", e=>{
+ keys[e.key]=true;
+
+ if(!musicaActiva){
+   musica.play();
+   musicaActiva=true;
+   btnMusic.innerText="⏸ Música";
+ }
+
+ if(e.key==="ArrowUp" && !jumping){
+  velocityY=-18;
+  jumping=true;
+ }
+});
+
+document.addEventListener("keyup", e=>{
+ keys[e.key]=false;
+});
+
+/* 💌 ABRIR CARTA */
+function abrir(e){
+ e.classList.toggle("abierto");
+ cartaGrande.style.display="block";
+ crearRosas();
+
+ if(!musicaActiva){
+   musica.play();
+   musicaActiva=true;
+   btnMusic.innerText="⏸ Música";
+ }
+}
+
+/* 🌹 ROSAS */
+function crearRosas(){
+ for(let i=0;i<50;i++){
+  let r=document.createElement("div");
+  r.innerText="🌹";
+  r.style.position="fixed";
+  r.style.left=Math.random()*100+"vw";
+  r.style.top="-50px";
+  r.style.fontSize="24px";
+  r.style.animation="caer 4s linear";
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),4000);
+ }
+}
+
+/* 🔄 RESET */
+function resetGame(){
+ x=100; y=0; velocityY=0;
+}
+
+/* 🎮 LOOP */
+function gameLoop(){
+
+ if(gameOver) return;
+
+ if(keys["ArrowRight"]) x+=6;
+ if(keys["ArrowLeft"]) x-=6;
+
+ velocityY+=gravity;
+ y+=velocityY;
+
+ if(y>0){
+  y=0;
+  velocityY=0;
+  jumping=false;
+ }
+
+ player.style.left=x+"px";
+ player.style.bottom=(50-y)+"px";
+ world.style.left=-(x-200)+"px";
+
+ let p=player.getBoundingClientRect();
+ let g=goal.getBoundingClientRect();
+
+ if(p.right>g.left && p.left<g.right){
+  gameOver=true;
+  document.getElementById("finalCarta").style.display="block";
+ }
+
+ document.querySelectorAll(".obstacle").forEach(o=>{
+  let r=o.getBoundingClientRect();
+  if(p.right>r.left && p.left<r.right && p.bottom>r.top && p.top<r.bottom){
+    resetGame();
+  }
+ });
+
+ document.querySelectorAll(".enemy").forEach(e=>{
+  let r=e.getBoundingClientRect();
+  let l=parseInt(e.style.left);
+  e.style.left=(l+Math.sin(Date.now()/500)*2)+"px";
+
+  if(p.right>r.left && p.left<r.right && p.bottom>r.top && p.top<r.bottom){
+    if(velocityY>0 && p.bottom<r.top+20){
+      e.remove();
+      velocityY=-10;
+    } else resetGame();
+  }
+ });
+
+ requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+
+</script>
+
+</body>
+</html>
